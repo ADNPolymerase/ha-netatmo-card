@@ -4,6 +4,8 @@
 
 # Netatmo Card
 
+<a href="https://github.com/ADNPolymerase/ha-netatmo-card/blob/main/README.fr.md"><img src="https://raw.githubusercontent.com/ADNPolymerase/ha-netatmo-card/main/docs/lang-fr.svg" alt="Lire en français" height="60"></a>
+
 [![hacs_badge](https://img.shields.io/badge/HACS-Default-blue.svg)](https://github.com/hacs/default)
 [![GitHub Release](https://img.shields.io/github/v/release/ADNPolymerase/ha-netatmo-card?sort=semver)](https://github.com/ADNPolymerase/ha-netatmo-card/releases)
 [![HACS Action](https://github.com/ADNPolymerase/ha-netatmo-card/actions/workflows/hacs.yml/badge.svg)](https://github.com/ADNPolymerase/ha-netatmo-card/actions/workflows/hacs.yml)
@@ -21,8 +23,6 @@ readings alongside. Five modules: the indoor station, the additional indoor modu
 outdoor one as matte anodised cylinders with their recessed front groove, each at its real
 height, the rain gauge with its clear collector and black funnel, and the anemometer with its
 two glossy discs. The indoor grooves light up with air quality, like the real ones.
-
-> 🇫🇷 [Lire en français](README.fr.md)
 
 ![Netatmo Card](https://raw.githubusercontent.com/ADNPolymerase/ha-netatmo-card/main/docs/screenshot.png)
 
