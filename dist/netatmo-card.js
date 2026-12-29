@@ -19,7 +19,7 @@ const NT_T = {
     humidity: "Humidity entity", co2: "CO₂ entity", noise: "Noise entity", pressure: "Pressure entity",
     trend: "Temperature trend entity", battery: "Battery entity", connectivity: "Connectivity entity",
     body: "Module finish", bodyAlu: "Aluminium", bodySand: "Sand", bodyMint: "Mint", bodyGraphite: "Graphite",
-    glow: "Light up the groove with air quality (indoor)", accent: "Accent color (hex)", clickOpt: "Open more-info when tapped",
+    glow: "Light up the groove with air quality (indoor)", accent: "Accent color (hex)", clickOpt: "Respond to taps", tapAct: "Tap action (empty: each zone opens its own entity)",
     windEnt: "Wind speed entity (from a forecast)", rainFc: "Forecast rain entity, hidden at 0",
     weatherEnt: "Weather entity (current conditions)", weatherIcons: "Weather icon style",
     wiDrawn: "Drawn", wiMdi: "Material icons", showModule: "Show the module drawing", modScale: "Module drawing size",
@@ -40,7 +40,7 @@ const NT_T = {
     humidity: "Entité humidité", co2: "Entité CO₂", noise: "Entité bruit", pressure: "Entité pression",
     trend: "Entité tendance de la température", battery: "Entité batterie", connectivity: "Entité connectivité",
     body: "Finition du module", bodyAlu: "Aluminium", bodySand: "Sable", bodyMint: "Menthe", bodyGraphite: "Graphite",
-    glow: "Allumer la fente selon la qualité de l'air (intérieur)", accent: "Couleur d'accent (hex)", clickOpt: "Ouvrir la fiche au clic",
+    glow: "Allumer la fente selon la qualité de l'air (intérieur)", accent: "Couleur d'accent (hex)", clickOpt: "Réagir au clic", tapAct: "Action au clic (vide : chaque zone ouvre son entité)",
     windEnt: "Entité vitesse du vent (prévision)", rainFc: "Entité pluie annoncée, masquée à 0",
     weatherEnt: "Entité météo (temps actuel)", weatherIcons: "Style des icônes météo",
     wiDrawn: "Dessinées", wiMdi: "Icônes Material", showModule: "Afficher le dessin du module", modScale: "Taille du dessin du module",
@@ -61,7 +61,7 @@ const NT_T = {
     humidity: "Feuchtigkeits-Entität", co2: "CO₂-Entität", noise: "Lärm-Entität", pressure: "Luftdruck-Entität",
     trend: "Entität Temperaturtrend", battery: "Batterie-Entität", connectivity: "Konnektivitäts-Entität",
     body: "Oberfläche des Moduls", bodyAlu: "Aluminium", bodySand: "Sand", bodyMint: "Mint", bodyGraphite: "Graphit",
-    glow: "Schlitz nach Luftqualität leuchten lassen (innen)", accent: "Akzentfarbe (Hex)", clickOpt: "Beim Tippen die Detailansicht öffnen",
+    glow: "Schlitz nach Luftqualität leuchten lassen (innen)", accent: "Akzentfarbe (Hex)", clickOpt: "Auf Tippen reagieren", tapAct: "Tipp-Aktion (leer: jeder Bereich öffnet seine Entität)",
     windEnt: "Windgeschwindigkeit (aus einer Vorhersage)", rainFc: "Regenvorhersage, bei 0 ausgeblendet",
     weatherEnt: "Wetter-Entität (aktuelles Wetter)", weatherIcons: "Stil der Wettersymbole",
     wiDrawn: "Gezeichnet", wiMdi: "Material-Symbole", showModule: "Modulzeichnung anzeigen", modScale: "Größe der Modulzeichnung",
@@ -82,7 +82,7 @@ const NT_T = {
     humidity: "Entidad de humedad", co2: "Entidad de CO₂", noise: "Entidad de ruido", pressure: "Entidad de presión",
     trend: "Entidad de tendencia de temperatura", battery: "Entidad de batería", connectivity: "Entidad de conectividad",
     body: "Acabado del módulo", bodyAlu: "Aluminio", bodySand: "Arena", bodyMint: "Menta", bodyGraphite: "Grafito",
-    glow: "Iluminar la ranura según la calidad del aire (interior)", accent: "Color de acento (hex)", clickOpt: "Abrir la ficha al tocar",
+    glow: "Iluminar la ranura según la calidad del aire (interior)", accent: "Color de acento (hex)", clickOpt: "Responder al toque", tapAct: "Acción al tocar (vacío: cada zona abre su entidad)",
     windEnt: "Entidad de velocidad del viento (previsión)", rainFc: "Entidad de lluvia prevista, oculta a 0",
     weatherEnt: "Entidad meteorológica (tiempo actual)", weatherIcons: "Estilo de los iconos del tiempo",
     wiDrawn: "Dibujados", wiMdi: "Iconos Material", showModule: "Mostrar el dibujo del módulo", modScale: "Tamaño del dibujo del módulo",
@@ -103,7 +103,7 @@ const NT_T = {
     humidity: "Entità umidità", co2: "Entità CO₂", noise: "Entità rumore", pressure: "Entità pressione",
     trend: "Entità tendenza della temperatura", battery: "Entità batteria", connectivity: "Entità connettività",
     body: "Finitura del modulo", bodyAlu: "Alluminio", bodySand: "Sabbia", bodyMint: "Menta", bodyGraphite: "Grafite",
-    glow: "Illumina la fessura secondo la qualità dell'aria (interno)", accent: "Colore d'accento (hex)", clickOpt: "Apri la scheda al tocco",
+    glow: "Illumina la fessura secondo la qualità dell'aria (interno)", accent: "Colore d'accento (hex)", clickOpt: "Rispondere al tocco", tapAct: "Azione al tocco (vuoto: ogni zona apre la sua entità)",
     windEnt: "Entità velocità del vento (previsione)", rainFc: "Entità pioggia prevista, nascosta a 0",
     weatherEnt: "Entità meteo (tempo attuale)", weatherIcons: "Stile delle icone meteo",
     wiDrawn: "Disegnate", wiMdi: "Icone Material", showModule: "Mostra il disegno del modulo", modScale: "Dimensione del disegno del modulo",
@@ -124,7 +124,7 @@ const NT_T = {
     humidity: "Vochtigheids-entiteit", co2: "CO₂-entiteit", noise: "Geluids-entiteit", pressure: "Luchtdruk-entiteit",
     trend: "Entiteit temperatuurtrend", battery: "Batterij-entiteit", connectivity: "Connectiviteits-entiteit",
     body: "Afwerking van de module", bodyAlu: "Aluminium", bodySand: "Zand", bodyMint: "Mint", bodyGraphite: "Grafiet",
-    glow: "Sleuf laten oplichten op luchtkwaliteit (binnen)", accent: "Accentkleur (hex)", clickOpt: "Meer-info openen bij tikken",
+    glow: "Sleuf laten oplichten op luchtkwaliteit (binnen)", accent: "Accentkleur (hex)", clickOpt: "Reageren op tikken", tapAct: "Tikactie (leeg: elk vak opent zijn entiteit)",
     windEnt: "Windsnelheid-entiteit (uit een voorspelling)", rainFc: "Verwachte regen, verborgen bij 0",
     weatherEnt: "Weer-entiteit (huidig weer)", weatherIcons: "Stijl van de weerpictogrammen",
     wiDrawn: "Getekend", wiMdi: "Material-pictogrammen", showModule: "Moduletekening tonen", modScale: "Grootte van de moduletekening",
@@ -734,7 +734,9 @@ class NetatmoCard extends HTMLElement {
     const c = this._config;
     const card = document.createElement("ha-card");
     card.style.setProperty("--nt-accent", c.accent_color);
-    card.style.setProperty("--nt-cursor", c.clickable === false ? "default" : "pointer");
+    const tap = c.clickable === false ? null : this._tapAction();
+    const inert = c.clickable === false || (tap && tap.action === "none");
+    card.style.setProperty("--nt-cursor", inert ? "default" : "pointer");
     card.style.setProperty("--nt-tile-min",
       c.wind_entity && c.wind_direction_entity ? "112px" : "86px");
     card.style.setProperty("--nt-mod-w", (92 * c.module_scale).toFixed(1) + "px");
@@ -850,7 +852,12 @@ class NetatmoCard extends HTMLElement {
     for (const m of NT_METRICS) ids.push("nt-row-" + m.key, "nt-val-" + m.key, "nt-ico-" + m.key);
     for (const id of ids) this._el[id] = card.querySelector("#" + id);
 
-    if (c.clickable !== false) {
+    if (tap) {
+      // One action for the whole card (#3): the drawing, the readings, the tiles, the forecast
+      // and the chart all run it. Only the chevron keeps folding the chart, it stops the click.
+      if (tap.action !== "none") card.style.cursor = "pointer";
+      card.addEventListener("click", () => this._runTap());
+    } else if (c.clickable !== false) {
       this._el["nt-wrap"].addEventListener("click", () => this._moreInfo(this._config.entity));
       this._el["nt-weather"].style.cursor = "pointer";
       this._el["nt-weather"].addEventListener("click", (e) => {
@@ -875,6 +882,46 @@ class NetatmoCard extends HTMLElement {
         this._loadHist();
       }
     }
+  }
+
+  // The card's tap_action, or null when there is none and each zone opens its own entity.
+  _tapAction() {
+    const a = this._config.tap_action;
+    return a && typeof a === "object" && a.action ? a : null;
+  }
+
+  // Home Assistant's own action config, the one every dashboard already speaks.
+  // fire-dom-event is what the popup cards are built on: browser_mod listens for
+  // ll-custom and reads the action itself, so it is handed over whole.
+  _runTap() {
+    const a = this._tapAction();
+    if (!a || a.action === "none") return;
+    const entityId = a.entity || this._config.entity;
+    if (a.action === "fire-dom-event") {
+      this.dispatchEvent(new CustomEvent("ll-custom", { detail: a, bubbles: true, composed: true }));
+      return;
+    }
+    if (a.action === "navigate" && a.navigation_path) {
+      history.pushState(null, "", a.navigation_path);
+      this.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: false }, bubbles: true, composed: true }));
+      return;
+    }
+    if (a.action === "url" && a.url_path) {
+      window.open(a.url_path, a.target || "_blank");
+      return;
+    }
+    if (a.action === "toggle" && this._hass) {
+      this._hass.callService("homeassistant", "toggle", { entity_id: entityId });
+      return;
+    }
+    // "call-service" was renamed "perform-action" in 2024.8; both are still written today.
+    if ((a.action === "perform-action" || a.action === "call-service") && this._hass) {
+      const [domain, service] = String(a.perform_action || a.service || "").split(".");
+      if (domain && service) this._hass.callService(domain, service, a.data || a.service_data || {}, a.target);
+      return;
+    }
+    // more-info, and anything the card cannot run: a tap that does nothing reads as broken.
+    this._moreInfo(entityId);
   }
 
   _moreInfo(entityId) {
@@ -1194,6 +1241,10 @@ class NetatmoCardEditor extends HTMLElement {
           if (v.co2_bad != null && v.co2_bad !== "" && parseFloat(v.co2_bad) !== 2000) out.co2_bad = parseFloat(v.co2_bad);
         }
         if (v.clickable === false) out.clickable = false;
+        // Kept while clicks are off, like the size below. "in" tells a cleared action
+        // (the key is there, undefined) from a field that left the form.
+        const tap = "tap_action" in v ? v.tap_action : this._config && this._config.tap_action;
+        if (tap && typeof tap === "object" && tap.action) out.tap_action = tap;
         // The size and the opened chart are kept while their switch is off, so turning the
         // drawing or the chart back on restores what was set rather than the default.
         if (v.show_module === false) out.show_module = false;
@@ -1236,6 +1287,7 @@ class NetatmoCardEditor extends HTMLElement {
       show_glow: c.show_glow !== false,
       accent_color: c.accent_color || "#2f8fd0",
       clickable: c.clickable !== false,
+      tap_action: c.tap_action,
       show_module: c.show_module !== false,
       module_scale: c.module_scale != null ? c.module_scale : 1,
       weather_entity: c.weather_entity || "",
@@ -1312,6 +1364,9 @@ class NetatmoCardEditor extends HTMLElement {
         { name: "temp_hot", label: t.tempHot, selector: { number: { mode: "box", step: "any" } } },
       ] : []) : []),
       { name: "clickable", label: t.clickOpt, selector: { boolean: {} } },
+      ...(c.clickable !== false ? [
+        { name: "tap_action", label: t.tapAct, selector: { ui_action: {} } },
+      ] : []),
       { name: "accent_color", label: t.accent, selector: { text: {} } },
       { name: "show_history", label: t.histOpt, selector: { boolean: {} } },
       ...(c.show_history === true ? [

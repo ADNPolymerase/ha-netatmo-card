@@ -67,6 +67,7 @@ function built(config, states = { 'sensor.t': st(18, { device_class: 'temperatur
     n.style = { setProperty(prop, value) { this[prop] = value; } };
     n.classList = classListStub();
     n.querySelector = () => dress(realCreate('div'));
+    n.addEventListener = (type, fn) => { (n._l = n._l || {})[type] = fn; };
     return n;
   };
   globalThis.document.createElement = (tag) => dress(realCreate(tag));
@@ -538,5 +539,56 @@ check('dépliage décoché : il disparaît de la configuration',
   echo({ show_history: true, history_expanded: false }, true).history_expanded, undefined);
 check('sans tracé le bouton n\'existe pas, même avec le dépliage gardé',
   JSON.stringify(hist({ show_history: false, history_expanded: true })).includes('id=\\"nt-hist-toggle'), false);
+
+// ── tap_action (#3) ─────────────────────────────────────────────────────────
+// One action for the whole card; without it each zone keeps opening its own entity.
+const CHIPS = ['nt-row-humidity', 'nt-weather'];
+const tapCard = (cfg) => built({ humidity_entity: 'sensor.h', ...cfg },
+  { 'sensor.t': st(18, { device_class: 'temperature' }), 'sensor.h': st(50, { device_class: 'humidity' }) });
+const fired = (c) => c.events.map((e) => e.type + ':' + JSON.stringify(e.detail));
+check('sans tap_action : le dessin ouvre la fiche, la carte entière n\'écoute pas',
+  [typeof tapCard({})._el['nt-wrap']._l?.click, typeof tapCard({})._card._l?.click].join(), 'function,undefined');
+{
+  const c = tapCard({ tap_action: { action: 'navigate', navigation_path: '/lovelace/meteo' } });
+  check('avec tap_action : la carte entière écoute le clic', typeof c._card._l?.click, 'function');
+  check('avec tap_action : le dessin et les tuiles laissent passer le clic jusqu\'à la carte',
+    [c._el['nt-wrap']._l?.click, c._el['nt-row-humidity']._l?.click, c._el['nt-weather']._l?.click].filter(Boolean).length, 0);
+  check('avec tap_action : le chevron replie toujours le tracé sans lancer l\'action',
+    typeof tapCard({ show_history: true, tap_action: { action: 'navigate', navigation_path: '/x' } })._el['nt-hist-toggle']._l?.click, 'function');
+  let pushed = null;
+  globalThis.history = { pushState: (_s, _t, url) => { pushed = url; } };
+  c._card._l?.click?.();
+  check('navigate : l\'adresse change et location-changed part', [pushed, c.events.at(-1)?.type].join(), '/lovelace/meteo,location-changed');
+}
+check('clickable: false l\'emporte sur tap_action',
+  typeof tapCard({ clickable: false, tap_action: { action: 'navigate', navigation_path: '/x' } })._card._l?.click, 'undefined');
+check('tap_action none : curseur normal',
+  tapCard({ tap_action: { action: 'none' } })._card.style['--nt-cursor'], 'default');
+{
+  const run = (a, hass) => { const c = mkCard({ module_type: 'indoor', entity: 'sensor.t', tap_action: a }); if (hass) c._hass = hass; c._runTap?.(); return c; };
+  check('more-info sans entité : l\'entité de la carte', fired(run({ action: 'more-info' })).join(), 'hass-more-info:{"entityId":"sensor.t"}');
+  check('more-info avec entité : celle de l\'action', fired(run({ action: 'more-info', entity: 'sensor.h' })).join(), 'hass-more-info:{"entityId":"sensor.h"}');
+  check('none : rien ne part', run({ action: 'none' }).events.length, 0);
+  check('fire-dom-event : l\'action est transmise telle quelle (browser_mod)',
+    fired(run({ action: 'fire-dom-event', browser_mod: { service: 'browser_mod.popup' } })).join(),
+    'll-custom:{"action":"fire-dom-event","browser_mod":{"service":"browser_mod.popup"}}');
+  const calls = [];
+  run({ action: 'perform-action', perform_action: 'script.turn_on', target: { entity_id: 'script.a' } },
+    { states: {}, callService: (...a) => calls.push(a) });
+  check('perform-action : le service est appelé avec sa cible', JSON.stringify(calls), '[["script","turn_on",{},{"entity_id":"script.a"}]]');
+  check('action inconnue : la fiche s\'ouvre plutôt que rien', fired(run({ action: 'bidule' })).join(), 'hass-more-info:{"entityId":"sensor.t"}');
+}
+const NAV = { action: 'navigate', navigation_path: '/lovelace/meteo' };
+check('éditeur : tap_action proposé quand la carte réagit au clic',
+  names(mkEditor({ module_type: 'indoor', entity: 'sensor.t' })).includes('tap_action'), true);
+check('éditeur : tap_action masqué quand le clic est coupé',
+  names(mkEditor({ module_type: 'indoor', entity: 'sensor.t', clickable: false })).includes('tap_action'), false);
+check('éditeur : tap_action écrit', JSON.stringify(echo({ tap_action: NAV }, true).tap_action), JSON.stringify(NAV));
+check('éditeur : tap_action vidé, il disparaît',
+  echoFrom({ module_type: 'indoor', entity: 'sensor.t', tap_action: NAV },
+    { module_type: 'indoor', entity: 'sensor.t', tap_action: undefined }).tap_action, undefined);
+check('éditeur : clic coupé, champ retiré du formulaire, l\'action reste',
+  JSON.stringify(echoFrom({ module_type: 'indoor', entity: 'sensor.t', tap_action: NAV },
+    { module_type: 'indoor', entity: 'sensor.t', clickable: false }).tap_action), JSON.stringify(NAV));
 
 report();
