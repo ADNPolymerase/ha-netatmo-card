@@ -4,19 +4,17 @@
 
 # Netatmo Card
 
-<a href="https://github.com/ADNPolymerase/ha-netatmo-card/blob/main/README.md"><img src="https://raw.githubusercontent.com/ADNPolymerase/ha-netatmo-card/main/docs/lang-en.svg" alt="Read in English" height="60"></a>
-
-[![hacs_badge](https://img.shields.io/badge/HACS-Default-blue.svg)](https://github.com/hacs/default)
+[![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://github.com/hacs/integration)
 [![GitHub Release](https://img.shields.io/github/v/release/ADNPolymerase/ha-netatmo-card?sort=semver)](https://github.com/ADNPolymerase/ha-netatmo-card/releases)
-[![HACS Action](https://github.com/ADNPolymerase/ha-netatmo-card/actions/workflows/hacs.yml/badge.svg)](https://github.com/ADNPolymerase/ha-netatmo-card/actions/workflows/hacs.yml)
-[![HA Version](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-blue.svg)](https://www.home-assistant.io)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/ADNPolymerase/ha-netatmo-card/blob/main/LICENSE)
-[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-support-yellow.svg?logo=buy-me-a-coffee)](https://buymeacoffee.com/adnpolymerase)
 
-<a href="https://buymeacoffee.com/adnpolymerase" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-orange.png" alt="Buy Me A Coffee" height="60"></a>
-<a href="https://adnpolymerase.github.io/HA/" target="_blank"><img src="https://raw.githubusercontent.com/ADNPolymerase/HA/main/assets/site-button.svg" alt="Lien vers mon github.io pour mes autres projets" height="60"></a>
+<p>
+<a href="https://github.com/ADNPolymerase/ha-netatmo-card/blob/main/README.md"><img src="https://raw.githubusercontent.com/ADNPolymerase/ha-netatmo-card/main/docs/lang-en.svg" alt="Read in English" height="48"></a>
+<a href="https://buymeacoffee.com/adnpolymerase" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-orange.png" alt="Buy Me A Coffee" height="48"></a>
+<a href="https://adnpolymerase.github.io/HA/" target="_blank"><img src="https://raw.githubusercontent.com/ADNPolymerase/HA/main/assets/site-button.svg" alt="Lien vers mon github.io pour mes autres projets" height="48"></a>
+</p>
 
-Multilingue (6 langues : EN, FR, DE, ES, IT, NL — détectées depuis Home Assistant).
+Multilingue (6 langues : EN, FR, DE, ES, IT, NL, détectées depuis Home Assistant).
 
 Une card Lovelace qui dessine les **modules de la station météo** tels qu'ils sont, avec les
 mesures à côté. Cinq modules : la station intérieure, le module intérieur supplémentaire et
@@ -35,18 +33,18 @@ comme sur les vrais.
 - **Anémomètre** : la vitesse du vent avec une flèche girouette pointant où souffle le vent, la rafale et la direction en degrés avec son point cardinal.
 - **La fente s'allume** sur les deux modules intérieurs, comme sur les vrais : vert / orange / rouge selon le CO₂. Le module extérieur n'a pas de LED, il ne s'allume donc jamais. Seuils configurables, désactivable avec `show_glow: false`.
 - **Compléter depuis l'appareil** : choisissez le capteur de température et l'éditeur propose un bouton qui remplit humidité, CO₂, bruit, pression, batterie et connectivité depuis le même appareil.
-- **Uniquement les options pertinentes** : un champ n'apparaît que si le type de module possède cette mesure *et* que l'appareil expose l'entité — pas de batterie sur une station intérieure sur secteur, pas de CO₂ / bruit / pression sur le module extérieur. Chaque liste est filtrée sur le `device_class` correspondant.
-- **Mesures en tuiles** : température en gros avec sa flèche de tendance, puis humidité, CO₂, bruit et pression — chacune colorée hors de la plage de confort, chacune ouvrant sa fiche au clic.
+- **Uniquement les options pertinentes** : un champ n'apparaît que si le type de module possède cette mesure *et* que l'appareil expose l'entité : pas de batterie sur une station intérieure sur secteur, pas de CO₂ / bruit / pression sur le module extérieur. Chaque liste est filtrée sur le `device_class` correspondant.
+- **Mesures en tuiles** : température en gros avec sa flèche de tendance, puis humidité, CO₂, bruit et pression, chacune colorée hors de la plage de confort, chacune ouvrant sa fiche au clic.
 - **Module extérieur, avec la prévision** : ce module ne mesure que la température et l'humidité, alors `wind_entity` et `rain_forecast_entity` permettent d'y adjoindre le vent et la pluie annoncée, depuis Météo-France ou n'importe quelle autre source. La tuile pluie se masque quand rien n'est annoncé, et la tuile vent porte sa direction.
 - **Temps actuel à droite** : pointez `weather_entity` sur n'importe quelle entité météo de Home Assistant et la condition s'affiche en icône couleur. Les quinze conditions sont dessinées dans la card, il n'y a donc rien d'autre à installer. Vous préférez le rendu plat de votre thème ? `weather_icons: mdi` bascule sur les icônes Material.
 - **Pas de Netatmo ? Masquez le module** : `show_module: false` retire le dessin et garde les mesures, la card devient une simple card de capteurs quel que soit votre matériel. Ou gardez-le et réduisez-le avec `module_scale`, pour que le dessin ne rende plus la card plus haute que les mesures ne le demandent.
 - **Température colorée** : activez `color_temperature` et la valeur passe en bleu à `temp_cold` ou en dessous, en rouge à `temp_hot` ou au-dessus, 15 et 30 par défaut, dans l'unité que remonte votre capteur.
 - **Batterie et connectivité** dans les coins (niveau coloré, icône wifi barrée en rouge hors ligne).
-- **Tracé 24 h dépliable** : `show_history` ajoute un bouton discret qui déplie la courbe 24 h de la température — ou de n'importe quel autre capteur via `history_entity`. Ajoutez `history_expanded: true` pour qu'elle s'ouvre à chaque chargement de la card.
+- **Tracé 24 h dépliable** : `show_history` ajoute un bouton discret qui déplie la courbe 24 h de la température, ou de n'importe quel autre capteur via `history_entity`. Ajoutez `history_expanded: true` pour qu'elle s'ouvre à chaque chargement de la card.
 - **Finitions** : aluminium, sable, menthe ou graphite.
 - Éditeur natif HA (sélecteurs d'entités) + contrôle complet en YAML.
 
-Fonctionne avec n'importe quel capteur, pas seulement l'intégration Netatmo — un ensemble
+Fonctionne avec n'importe quel capteur, pas seulement l'intégration Netatmo : un ensemble
 température/humidité/CO₂ DIY ou Zigbee rend tout aussi bien.
 
 Le type `wind` est écrit d'après les entités exposées par l'intégration Netatmo, vérifiées dans le code
@@ -59,7 +57,7 @@ la flèche girouette fonctionne dans les deux cas.
 
 ## Installation (HACS)
 
-Disponible directement dans HACS — aucun dépôt personnalisé à ajouter.
+Disponible directement dans HACS, aucun dépôt personnalisé à ajouter.
 
 1. Ouvrir **HACS**, rechercher **Netatmo Card** et l'installer
 2. Rafraîchir le navigateur (Ctrl+Maj+R / Cmd+Maj+R)
@@ -70,7 +68,7 @@ Alternative manuelle : copier `netatmo-card.js` depuis la [dernière release](ht
 
 ## Utilisation
 
-Ajoutez la card depuis l'interface (chercher « Netatmo ») — un capteur de température est
+Ajoutez la card depuis l'interface (chercher « Netatmo ») : un capteur de température est
 détecté automatiquement, et l'éditeur propose de compléter le reste du module. Choisissez
 d'abord le type de module.
 Ou en YAML :
@@ -89,8 +87,8 @@ label: Entrée
 
 | Option | Défaut | Description |
 |---|---|---|
-| `entity` | **requis** | Capteur de température — la valeur principale |
-| `module_type` | `indoor` | `indoor`, `indoor_extra`, `outdoor`, `rain` ou `wind` — définit le module dessiné |
+| `entity` | **requis** | Capteur de température, la valeur principale |
+| `module_type` | `indoor` | `indoor`, `indoor_extra`, `outdoor`, `rain` ou `wind`, définit le module dessiné |
 | `name` | nom convivial | Titre affiché à côté du module |
 | `label` | — | Sous-titre sous la valeur (ex. la pièce) |
 | `humidity_entity` | — | Humidité, affichée en tuile |
@@ -118,7 +116,8 @@ label: Entrée
 | `color_temperature` | `false` | Colorer la température : bleu quand il fait froid, rouge quand il fait chaud (les trois cylindres seulement) |
 | `temp_cold` | `15` | À cette valeur ou en dessous, la température s'affiche en bleu, dans l'unité de l'entité |
 | `temp_hot` | `30` | À cette valeur ou au-dessus, la température s'affiche en rouge, dans l'unité de l'entité |
-| `clickable` | `true` | Ouvrir la fiche de l'entité au clic sur la card ou une tuile |
+| `clickable` | `true` | Réagir au clic. Désactivé, la card l'ignore |
+| `tap_action` | — | Action Home Assistant lancée par un clic n'importe où sur la card (`navigate`, `more-info`, `perform-action`, `url`, `fire-dom-event`…), sauf le chevron qui déplie le graphique. Vide : la card, chaque tuile et la prévision ouvrent leur propre entité |
 | `accent_color` | `#2f8fd0` | Couleur de la courbe 24 h |
 | `show_history` | `false` | Ajoute le bouton de tracé 24 h dépliable |
 | `history_expanded` | `false` | Ouvre le tracé 24 h par défaut ; le bouton le replie toujours |
@@ -127,7 +126,7 @@ label: Entrée
 
 ## Licence
 
-MIT — voir [LICENSE](LICENSE).
+MIT, voir [LICENSE](LICENSE).
 
 Non affilié à Netatmo / Legrand, ni approuvé ou sponsorisé par eux. Les noms de produits ne sont
 utilisés que pour décrire la compatibilité.
